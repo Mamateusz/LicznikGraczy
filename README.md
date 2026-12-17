@@ -4,6 +4,12 @@ Polska wersja wtyczki [PlayCount](https://github.com/itsOwen/playcount-decky) do
 
 <img src="assets/playcount-logo.png" alt="PlayCount" width="400"/>
 
+## Jak wygląda plakietka
+
+![Plakietka z liczbą graczy: rozmiar domyślny w kolorze niebieskim i rozmiar 1,5 w kolorze „Stalowy granat”](assets/plakietka-podglad.png)
+
+*To wizualizacja, nie zrzut ekranu ze Steam Decka: tło gry jest atrapą, a liczby są przykładowe. Kształt, wymiary, rogi 5 px i kolory odpowiadają kodowi wtyczki. Z lewej rozmiar domyślny w kolorze niebieskim, z prawej rozmiar 1,5 w kolorze „Stalowy granat”.*
+
 ## Co robi wtyczka
 
 PlayCount pokazuje, ilu graczy gra teraz w daną grę na Steamie.
