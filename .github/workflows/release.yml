@@ -1,0 +1,45 @@
+name: Release PlayCount PL
+
+# Publikuje GitHub Release z gotowej paczki w .github/release/.
+# Uruchamia się po wypchnięciu zmian w .github/release/ na gałąź claude/project-thread-tfod3g
+# albo ręcznie: Actions > "Release PlayCount PL" > Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/project-thread-tfod3g
+    paths:
+      - '.github/release/**'
+      - '.github/workflows/release.yml'
+
+permissions:
+  contents: write
+
+env:
+  TAG: v1.0.0-pl
+  TITLE: PlayCount 1.0.0 (PL)
+  ZIP: .github/release/PlayCount-v1.0.0-pl.zip
+  NOTES: .github/release/release-notes-v1.0.0-pl.md
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG już istnieje, pomijam."
+            exit 0
+          fi
+          SHA="$(sha256sum "$ZIP" | cut -d' ' -f1)"
+          cp "$NOTES" notes.md
+          printf '\n**SHA256:** `%s`\n' "$SHA" >> notes.md
+          gh release create "$TAG" "$ZIP" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$TITLE" \
+            --notes-file notes.md \
+            --target "$GITHUB_SHA"

@@ -35,7 +35,7 @@ PlayCount pokazuje, ilu graczy gra teraz w daną grę na Steamie.
 - **Polski format liczb i dat:** spacja jako separator tysięcy (np. „12 345”) i daty w formacie pl-PL. Poprawiliśmy też odczyt sformatowanych liczb, żeby spacje nie psuły obliczeń.
 - **Rogi plakietki:** przy włączonym zaokrągleniu promień wynosi stałe 5 px. W oryginale rósł razem z rozmiarem plakietki, przez co duże plakietki wyglądały jak pigułki.
 - **Nowy kolor:** „Stalowy granat” (#2b4156) jako druga pozycja palety kolorów.
-- **Wersja 1.7.1:** wyższy numer niż w oryginale, żeby Decky odróżniał obie wersje.
+- **Wersja 1.0.0:** własna numeracja wersji polskiej, niezależna od oryginału.
 
 Pełną listę zmian w kodzie pokazuje historia commitów.
 
