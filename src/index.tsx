@@ -7,83 +7,16 @@ import { routerHook } from '@decky/api';
 import {
   definePlugin,
   staticClasses,
-  ButtonItem,
   PanelSection,
   PanelSectionRow,
 } from '@decky/ui';
-import { FaUsers, FaGithub, FaDiscord } from 'react-icons/fa';
+import { FaUsers } from 'react-icons/fa';
 import { PlayerCount } from './components/PlayerCount';
 import { Settings } from './components/Settings';
 import { patchStore } from './patches/StorePatch';
 import { patchLibrary } from './patches/LibraryPatch';
 import { Cache, CACHE } from './utils/Cache';
-import { SOCIAL_LINKS, COLORS } from './constants';
 
-// Social button colors
-const SOCIAL_COLORS = {
-  discord: '#5865F2',
-  github: COLORS.TEXT_PRIMARY,
-} as const;
-
-interface SocialButtonProps {
-  icon: JSX.Element;
-  text: string;
-  url: string;
-}
-
-/**
- * Social media button component
- */
-const SocialButton = ({ icon, text, url }: SocialButtonProps) => {
-  return window.SP_REACT.createElement(
-    PanelSectionRow,
-    null,
-    window.SP_REACT.createElement(
-      ButtonItem,
-      {
-        layout: 'below',
-        onClick: () => window.open(url, '_blank'),
-      },
-      window.SP_REACT.createElement(
-        'div',
-        {
-          style: {
-            display: 'flex',
-            alignItems: 'center',
-            gap: '12px',
-            width: '100%',
-            padding: '2px',
-          },
-        },
-        [
-          window.SP_REACT.createElement(
-            'div',
-            {
-              key: 'icon',
-              style: {
-                display: 'flex',
-                alignItems: 'center',
-                fontSize: '20px',
-              },
-            },
-            icon
-          ),
-          window.SP_REACT.createElement(
-            'span',
-            {
-              key: 'text',
-              style: {
-                flex: 1,
-                fontSize: '15px',
-              },
-            },
-            text
-          ),
-        ]
-      )
-    )
-  );
-};
 
 /**
  * Plugin definition
@@ -127,32 +60,6 @@ export default definePlugin(() => {
             'Pokazuje, ilu graczy gra teraz w Twoje gry ze Steama.'
           )
         )
-      ),
-
-      // Social links section
-      window.SP_REACT.createElement(
-        PanelSection,
-        { key: 'social-section', title: 'Kontakt z autorem' },
-        [
-          window.SP_REACT.createElement(SocialButton, {
-            key: 'discord',
-            icon: window.SP_REACT.createElement(FaDiscord, {
-              color: SOCIAL_COLORS.discord,
-              size: 24,
-            }),
-            text: 'Dołącz do Discorda',
-            url: SOCIAL_LINKS.DISCORD,
-          }),
-          window.SP_REACT.createElement(SocialButton, {
-            key: 'github',
-            icon: window.SP_REACT.createElement(FaGithub, {
-              color: SOCIAL_COLORS.github,
-              size: 24,
-            }),
-            text: 'GitHub',
-            url: SOCIAL_LINKS.GITHUB,
-          }),
-        ]
       ),
     ]),
 

@@ -20,7 +20,7 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({ active, payload, label })
         background: 'rgba(0, 0, 0, 0.9)',
         padding: '4px 8px',
         borderRadius: '4px',
-        fontSize: '11px'
+        fontSize: '13px'
       }
     }, [
       window.SP_REACT.createElement('div', null, new Date(Number(label)).toLocaleDateString('pl-PL')),
@@ -39,7 +39,7 @@ export const TrendsTab = ({ chartData, isLoading }: TrendsTabProps) => {
         alignItems: 'center',
         justifyContent: 'center',
         height: '100%',
-        fontSize: '12px'
+        fontSize: '14px'
       }
     }, 'Ładowanie...');
   }
@@ -48,7 +48,7 @@ export const TrendsTab = ({ chartData, isLoading }: TrendsTabProps) => {
     style: { height: '180px', padding: '4px' }
   }, [
     window.SP_REACT.createElement('div', {
-      style: { fontWeight: 'bold', marginBottom: '8px', fontSize: '13px' }
+      style: { fontWeight: 'bold', marginBottom: '8px', fontSize: '15px' }
     }, 'Liczba graczy z ostatnich 30 dni'),
     window.SP_REACT.createElement(RechartsResponsiveContainer as any, null,
       window.SP_REACT.createElement(RechartsLineChart as any, {
@@ -58,12 +58,12 @@ export const TrendsTab = ({ chartData, isLoading }: TrendsTabProps) => {
         window.SP_REACT.createElement(RechartsXAxis as any, {
           dataKey: 'timestamp',
           tickFormatter: (value: number) => new Date(value).toLocaleDateString('pl-PL'),
-          tick: { fontSize: 10 },
+          tick: { fontSize: 12 },
           stroke: '#B4C7DC'
         }),
         window.SP_REACT.createElement(RechartsYAxis as any, {
           tickFormatter: (value: number) => value.toLocaleString('pl-PL'),
-          tick: { fontSize: 10 },
+          tick: { fontSize: 12 },
           stroke: '#B4C7DC'
         }),
         window.SP_REACT.createElement(RechartsTooltip as any, { content: CustomTooltip }),

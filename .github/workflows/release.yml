@@ -16,16 +16,27 @@ permissions:
   contents: write
 
 env:
-  TAG: v1.0.0-pl
-  TITLE: PlayCount 1.0.0 (PL)
-  ZIP: .github/release/PlayCount-v1.0.0-pl.zip
-  NOTES: .github/release/release-notes-v1.0.0-pl.md
+  TAG: v1.0.1-pl
+  TITLE: PlayCount 1.0.1 (PL)
+  ZIP: .github/release/PlayCount-v1.0.1-pl.zip
+  NOTES: .github/release/release-notes-v1.0.1-pl.md
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Update notes of older releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Plik .github/release/fix-notes-<tag>.md podmienia opis istniejącego release'u <tag>.
+          for f in .github/release/fix-notes-*.md; do
+            [ -e "$f" ] || continue
+            t="$(basename "$f" .md)"; t="${t#fix-notes-}"
+            gh release edit "$t" --repo "$GITHUB_REPOSITORY" --notes-file "$f"
+          done
 
       - name: Publish release
         env:

@@ -6,7 +6,7 @@ const statBoxStyle = {
   background: 'rgba(255, 255, 255, 0.05)',
   borderRadius: '4px',
   padding: '4px 6px',
-  fontSize: '11px',
+  fontSize: '13px',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
@@ -55,7 +55,7 @@ const Tooltip = ({ info }: { info: typeof tooltipInfo[keyof typeof tooltipInfo] 
       borderRadius: '4px',
       boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
       color: '#ffffff',
-      fontSize: '11px',
+      fontSize: '13px',
       width: '220px',
       zIndex: 1000,
       pointerEvents: 'none',
@@ -116,16 +116,16 @@ export const InsightsTab = ({ stats, isLoading }: InsightsTabProps) => {
         alignItems: 'center',
         justifyContent: 'center',
         height: '100%',
-        fontSize: '12px'
+        fontSize: '14px'
       }
     }, 'Ładowanie...');
   }
 
   return window.SP_REACT.createElement('div', {
-    style: { padding: '4px', fontSize: '11px' }
+    style: { padding: '4px', fontSize: '13px' }
   }, [
     window.SP_REACT.createElement('div', {
-      style: { fontWeight: 'bold', marginBottom: '8px', fontSize: '13px' }
+      style: { fontWeight: 'bold', marginBottom: '8px', fontSize: '15px' }
     }, 'Wskaźniki zaawansowane'),
     window.SP_REACT.createElement('div', { style: statBoxStyle }, [
       window.SP_REACT.createElement('div', { 
@@ -217,7 +217,7 @@ export const InsightsTab = ({ stats, isLoading }: InsightsTabProps) => {
           }
         }, TREND_LABELS[stats.predictedTrend] ?? stats.predictedTrend),
         window.SP_REACT.createElement('span', {
-          style: { fontSize: '9px', color: '#B4C7DC' }
+          style: { fontSize: '11px', color: '#B4C7DC' }
         }, `Pewność: ${stats.trendConfidence}%`)
       ])
     ])

@@ -1,14 +1,14 @@
 # PlayCount PL
 
-Polska wersja wtyczki [PlayCount](https://github.com/itsOwen/playcount-decky) do [Decky Loadera](https://github.com/SteamDeckHomebrew/decky-loader) na Steam Decku. Oryginał napisał itsOwen; ten fork tłumaczy interfejs na polski i wprowadza kilka drobnych zmian wyglądu.
+Polska wersja wtyczki PlayCount do [Decky Loadera](https://github.com/SteamDeckHomebrew/decky-loader) na Steam Decku. Ten fork tłumaczy interfejs na polski i wprowadza kilka drobnych zmian wyglądu.
 
 <img src="assets/playcount-logo.png" alt="PlayCount" width="400"/>
 
 ## Jak wygląda plakietka
 
-![Plakietka z liczbą graczy: rozmiar domyślny w kolorze niebieskim i rozmiar 1,5 w kolorze „Stalowy granat”](assets/plakietka-podglad.png)
+![Plakietka z liczbą graczy: rozmiar domyślny w kolorze „Przygaszony niebieski” i rozmiar 1,5 w kolorze „Stalowy granat”](assets/plakietka-podglad.png)
 
-*To wizualizacja, nie zrzut ekranu ze Steam Decka: tło gry jest atrapą, a liczby są przykładowe. Kształt, wymiary, rogi 5 px i kolory odpowiadają kodowi wtyczki. Z lewej rozmiar domyślny w kolorze niebieskim, z prawej rozmiar 1,5 w kolorze „Stalowy granat”.*
+*To wizualizacja, nie zrzut ekranu ze Steam Decka: tło gry jest atrapą, a liczby są przykładowe. Kształt, wymiary, rogi 3 px i kolory odpowiadają kodowi wtyczki. Z lewej rozmiar domyślny w kolorze „Przygaszony niebieski”, z prawej rozmiar 1,5 w kolorze „Stalowy granat”.*
 
 ## Co robi wtyczka
 
@@ -33,9 +33,11 @@ PlayCount pokazuje, ilu graczy gra teraz w daną grę na Steamie.
 
 - **Interfejs po polsku:** ustawienia, okno statystyk, zakładki analizy, wskazówki na wykresach i komunikaty. Przy liczbie graczy jest teraz „online” małą literą, a w trakcie pobierania danych plakietka pokazuje „Ładowanie...”.
 - **Polski format liczb i dat:** spacja jako separator tysięcy (np. „12 345”) i daty w formacie pl-PL. Poprawiliśmy też odczyt sformatowanych liczb, żeby spacje nie psuły obliczeń.
-- **Rogi plakietki:** przy włączonym zaokrągleniu promień wynosi stałe 5 px. W oryginale rósł razem z rozmiarem plakietki, przez co duże plakietki wyglądały jak pigułki.
-- **Nowy kolor:** „Stalowy granat” (#2b4156) jako druga pozycja palety kolorów.
-- **Wersja 1.0.0:** własna numeracja wersji polskiej, niezależna od oryginału.
+- **Rogi plakietki:** przy włączonym zaokrągleniu promień wynosi stałe 3 px (tyle co największy narożnik w interfejsie Steama, `--gpCorner-Large`). W oryginale rósł razem z rozmiarem plakietki, przez co duże plakietki wyglądały jak pigułki.
+- **Bez linków zewnętrznych w panelu:** usunięta sekcja kontaktowa (Discord, GitHub).
+- **Paleta kolorów Steama:** plakietka: „Stalowy granat” (#2b4156) plus 4 ciemne kolory z interfejsu Steam Big Picture/SteamOS (zmienne `--gp*` z arkusza stylów Steama). Tekst i ikona mają dodatkowo jasnoszary i zielony Steama. Dawne kolory Material Design usunięte.
+- **Większa czcionka w oknie statystyk:** wszystkie teksty o 2 px większe.
+- **Własna numeracja wersji** (od 1.0.0), niezależna od oryginału.
 
 Pełną listę zmian w kodzie pokazuje historia commitów.
 
@@ -67,6 +69,6 @@ PlayCount/
 └── plugin.json
 ```
 
-## Licencja i autorzy
+## Licencja
 
-BSD-3-Clause, zob. [LICENSE](LICENSE). Wtyczkę stworzył [itsOwen](https://github.com/itsOwen) na bazie szablonu Steam Deck Homebrew. Podziękowania z oryginału: [OMGDuke](https://github.com/OMGDuke), [JtdeGraaf](https://github.com/JtdeGraaf), [eXhumer](https://github.com/eXhumer), [FrogTheFrog](https://github.com/FrogTheFrog), [TrainDoctor](https://github.com/TrainDoctor). Dane o liczbie graczy pochodzą ze Steam Web API i SteamCharts.
+BSD-3-Clause, zob. [LICENSE](LICENSE) (zawiera notę copyright oryginału, której licencja wymaga). Dane o liczbie graczy pochodzą ze Steam Web API i SteamCharts.

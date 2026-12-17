@@ -36,23 +36,26 @@ export const UI = {
   STORE_TEXT_BASE_SIZE: 12,
   DEFAULT_PADDING: 4,
   DEFAULT_GAP: 8,
-  BADGE_CORNER_RADIUS: 5,
+  BADGE_CORNER_RADIUS: 3,
 } as const;
 
 // Color palette for picker
+// Kolory klienta Steam (Big Picture / SteamOS): zmienne --gp* z
+// https://store.steampowered.com/public/shared/css/shared_global.css
 export const COLOR_PALETTE = [
-  { name: 'Niebieski', color: '#4B9EEA' },
   { name: 'Stalowy granat', color: '#2B4156' },
-  { name: 'Zielony', color: '#4CAF50' },
-  { name: 'Fioletowy', color: '#9C27B0' },
-  { name: 'Czerwony', color: '#F44336' },
-  { name: 'Pomarańczowy', color: '#FF9800' },
-  { name: 'Morski', color: '#009688' },
-  { name: 'Różowy', color: '#E91E63' },
-  { name: 'Żółty', color: '#FFD700' },
-  { name: 'Błękitny', color: '#00BCD4' },
-  { name: 'Biały', color: '#FFFFFF' },
-  { name: 'Czarny', color: '#000000' },
+  { name: 'Przygaszony niebieski', color: '#417A9B' }, // --gpColor-DustyBlue
+  { name: 'Szary', color: '#67707B' },            // --gpSystemGrey
+  { name: 'Grafitowy', color: '#23262E' },        // --gpSystemDarkerGrey
+  { name: 'Granat sklepu', color: '#1B2838' },    // --gpStoreDarkerGrey
+] as const;
+
+// Paleta tekstu i ikony: jasne kolory Steama, żeby tekst był czytelny na ciemnej plakietce,
+// plus kolory plakietki
+export const TEXT_ICON_PALETTE = [
+  { name: 'Jasnoszary', color: '#DCDEDF' },       // --gpSystemLightestGrey
+  { name: 'Zielony', color: '#59BF40' },          // --gpColor-GreenHi
+  ...COLOR_PALETTE,
 ] as const;
 
 // Theme colors
@@ -116,9 +119,9 @@ export const DEFAULT_SETTINGS = {
   hideStoreOnlineText: false,
   hideLibraryOnlineText: false,
   useCustomColors: false,
-  customBadgeColor: '#4B9EEA',
-  customTextColor: '#ffffff',
-  customIconColor: '#4CAF50',
+  customBadgeColor: '#2B4156',
+  customTextColor: '#DCDEDF',
+  customIconColor: '#59BF40',
   libraryIconType: 'dot' as const,
   storeIconType: 'dot' as const,
 } as const;
@@ -147,8 +150,3 @@ export const ROUTES = {
   STEAM_WEB: '/steamweb',
 } as const;
 
-// Social links
-export const SOCIAL_LINKS = {
-  DISCORD: 'https://discord.gg/M7Y5kfUea5',
-  GITHUB: 'https://github.com/itsOwen',
-} as const;

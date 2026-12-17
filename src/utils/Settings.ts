@@ -1,3 +1,5 @@
+import { COLOR_PALETTE, TEXT_ICON_PALETTE } from '../constants';
+
 export type BadgePosition = 'top-right' | 'top-left';
 export type IconType = 'dot' | 'signal' | 'wifi' | 'globe' | 'users' | 'gamepad' | 'power';
 
@@ -36,10 +38,33 @@ export const DEFAULT_SETTINGS: Settings = {
   storeIconType: 'users',
   enableCountAnimation: true,
   useCustomColors: false,
-  customBadgeColor: '#4B9EEA',
-  customTextColor: '#FFFFFF',
-  customIconColor: '#4CAF50'
+  customBadgeColor: '#2B4156',
+  customTextColor: '#DCDEDF',
+  customIconColor: '#59BF40'
 };
+
+type PaletteEntry = { readonly name: string; readonly color: string };
+
+const inPalette = (palette: readonly PaletteEntry[], color: string): boolean =>
+  palette.some((entry) => entry.color.toLowerCase() === String(color).toLowerCase());
+
+/**
+ * Kolory spoza obecnej palety (np. zapisane przez starszą wersję) wracają do domyślnych.
+ */
+function withPaletteColors(settings: Settings): Settings {
+  const palettes = {
+    customBadgeColor: COLOR_PALETTE,
+    customTextColor: TEXT_ICON_PALETTE,
+    customIconColor: TEXT_ICON_PALETTE,
+  } as const;
+  const fixed = { ...settings };
+  for (const key of Object.keys(palettes) as Array<keyof typeof palettes>) {
+    if (!inPalette(palettes[key], fixed[key])) {
+      fixed[key] = DEFAULT_SETTINGS[key];
+    }
+  }
+  return fixed;
+}
 
 const SETTINGS_CHANGE_EVENT = 'playcount-settings-change';
 
@@ -47,7 +72,7 @@ export function loadSettings(): Settings {
   try {
     const saved = localStorage.getItem('playCountSettings');
     if (saved) {
-      return { ...DEFAULT_SETTINGS, ...JSON.parse(saved) };
+      return withPaletteColors({ ...DEFAULT_SETTINGS, ...JSON.parse(saved) });
     }
   } catch (error) {
     console.error('Failed to load settings:', error);

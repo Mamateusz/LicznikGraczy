@@ -19,7 +19,7 @@ export const AnalysisTab = ({ stats, isLoading }: AnalysisTabProps) => {
         alignItems: 'center',
         justifyContent: 'center',
         height: '100%',
-        fontSize: '12px'
+        fontSize: '14px'
       }
     }, 'Ładowanie...');
   }
@@ -33,10 +33,10 @@ export const AnalysisTab = ({ stats, isLoading }: AnalysisTabProps) => {
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28'];
 
   return window.SP_REACT.createElement('div', {
-    style: { padding: '4px', fontSize: '11px' }
+    style: { padding: '4px', fontSize: '13px' }
   }, [
     window.SP_REACT.createElement('div', { 
-      style: { fontWeight: 'bold', marginBottom: '8px', fontSize: '13px' } 
+      style: { fontWeight: 'bold', marginBottom: '8px', fontSize: '15px' } 
     }, 'Analiza aktywności'),
     window.SP_REACT.createElement('div', { 
       style: { display: 'flex', justifyContent: 'space-between' } 

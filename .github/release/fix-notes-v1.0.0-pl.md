@@ -1,4 +1,4 @@
-Polska wersja wtyczki [PlayCount](https://github.com/itsOwen/playcount-decky) (itsOwen) dla Decky Loadera.
+Polska wersja wtyczki PlayCount dla Decky Loadera.
 
 **Zmiany względem oryginału 1.7**
 - Interfejs przetłumaczony na polski, liczby w formacie pl-PL.
@@ -11,4 +11,6 @@ Polska wersja wtyczki [PlayCount](https://github.com/itsOwen/playcount-decky) (i
 
 Wtyczka ma tę samą nazwę co oryginał (`PlayCount`), więc zastępuje go po instalacji.
 
-Licencja BSD-3-Clause, © 2024 itsOwen, © 2022-2024 Steam Deck Homebrew.
+Licencja BSD-3-Clause, zob. plik LICENSE w paczce.
+
+**SHA256:** `fae3a901a4e1656b5533e74620672be5e1b069aa58a0cf3774a568c0e679a66f`

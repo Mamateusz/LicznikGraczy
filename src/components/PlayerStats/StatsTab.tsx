@@ -4,7 +4,7 @@ const statBoxStyle = {
   background: 'rgba(255, 255, 255, 0.05)',
   borderRadius: '4px',
   padding: '4px 6px',
-  fontSize: '11px',
+  fontSize: '13px',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
@@ -24,7 +24,7 @@ export const StatsTab = ({ stats, isLoading }: StatsTabProps) => {
         alignItems: 'center',
         justifyContent: 'center',
         height: '100%',
-        fontSize: '12px'
+        fontSize: '14px'
       }
     }, 'Ładowanie...');
   }
@@ -33,7 +33,7 @@ export const StatsTab = ({ stats, isLoading }: StatsTabProps) => {
     style: { padding: '4px' }
   }, [
     window.SP_REACT.createElement('div', {
-      style: { fontWeight: 'bold', marginBottom: '8px', fontSize: '13px' }
+      style: { fontWeight: 'bold', marginBottom: '8px', fontSize: '15px' }
     }, 'Przegląd liczby graczy'),
     window.SP_REACT.createElement('div', { style: statBoxStyle }, [
       'Teraz',
@@ -51,7 +51,7 @@ export const StatsTab = ({ stats, isLoading }: StatsTabProps) => {
           style: {
             color: stats.weekGrowth >= 0 ? '#4DFF4D' : '#FF4D4D',
             marginLeft: '4px',
-            fontSize: '10px'
+            fontSize: '12px'
           }
         }, `${stats.weekGrowth >= 0 ? '↑' : '↓'}${Math.abs(stats.weekGrowth)}%`)
       ])
@@ -64,7 +64,7 @@ export const StatsTab = ({ stats, isLoading }: StatsTabProps) => {
           style: {
             color: stats.monthGrowth >= 0 ? '#4DFF4D' : '#FF4D4D',
             marginLeft: '4px',
-            fontSize: '10px'
+            fontSize: '12px'
           }
         }, `${stats.monthGrowth >= 0 ? '↑' : '↓'}${Math.abs(stats.monthGrowth)}%`)
       ])

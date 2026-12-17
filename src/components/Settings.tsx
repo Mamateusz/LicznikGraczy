@@ -17,7 +17,7 @@ import { Settings as SettingsType } from '../utils/Settings';
 import { CACHE } from '../utils/Cache';
 import { iconOptions } from '../utils/IconUtils';
 import { getColorSlider } from './ColorPicker';
-import { BADGE_POSITIONS } from '../constants';
+import { BADGE_POSITIONS, TEXT_ICON_PALETTE } from '../constants';
 
 const { useCallback, useMemo } = window.SP_REACT;
 
@@ -261,14 +261,14 @@ export const Settings = () => {
             window.SP_REACT.createElement(
               PanelSectionRow,
               { key: 'text-color-row' },
-              getColorSlider('Kolor tekstu', settings.customTextColor, handleColorChange('customTextColor'))
+              getColorSlider('Kolor tekstu', settings.customTextColor, handleColorChange('customTextColor'), TEXT_ICON_PALETTE)
             ),
 
           settings.useCustomColors &&
             window.SP_REACT.createElement(
               PanelSectionRow,
               { key: 'icon-color-row' },
-              getColorSlider('Kolor ikony', settings.customIconColor, handleColorChange('customIconColor'))
+              getColorSlider('Kolor ikony', settings.customIconColor, handleColorChange('customIconColor'), TEXT_ICON_PALETTE)
             ),
         ].filter(Boolean)
       ),
