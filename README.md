@@ -1,209 +1,66 @@
-> **Spolszczona wersja (fork).** To repozytorium zawiera polską wersję wtyczki [PlayCount](https://github.com/itsOwen/playcount-decky) autorstwa itsOwen: przetłumaczony interfejs, plakietka z rogami 5 px i dodatkowy kolor „Stalowy granat” (#2b4156). Gotowy ZIP do instalacji w Decky znajdziesz w zakładce [Releases](../../releases). Licencja: BSD-3-Clause, prawa autorskie oryginału zostają przy autorach (zob. `LICENSE`).
+# PlayCount PL
 
-# PlayCount 🎮 
+Polska wersja wtyczki [PlayCount](https://github.com/itsOwen/playcount-decky) do [Decky Loadera](https://github.com/SteamDeckHomebrew/decky-loader) na Steam Decku. Oryginał napisał itsOwen; ten fork tłumaczy interfejs na polski i wprowadza kilka drobnych zmian wyglądu.
 
-![Downloads](https://rapid-dawn-2246.slick0.workers.dev/downloads)
-![Updates](https://rapid-dawn-2246.slick0.workers.dev/updates)
+<img src="assets/playcount-logo.png" alt="PlayCount" width="400"/>
 
-<img src="/assets/playcount-logo.png" alt="PlayCount Banner" width="500"/>
+## Co robi wtyczka
 
-**PlayCount** is a powerful plugin for the Steam Deck that displays real-time player counts for your Steam games. Stay informed about the active player base of any game in your library or while exploring the Steam Store. Enhance your gaming decisions with data at your fingertips! 👥
+PlayCount pokazuje, ilu graczy gra teraz w daną grę na Steamie.
 
----
+- **Biblioteka:** na stronie gry w bibliotece pojawia się plakietka z aktualną liczbą graczy online.
+- **Sklep Steam:** ta sama liczba wyświetla się na stronach gier w sklepie.
+- **Statystyki:** po kliknięciu plakietki otwiera się okno z danymi z SteamCharts: aktualna liczba graczy, szczyt z 24 godzin, średnie z 7 i 30 dni, rekord wszech czasów z datą oraz wykresy historii.
+- **Analiza trendów:** zmienność i stabilność liczby graczy, prognoza wzrostu, rozkład godzinowy oraz porównanie weekendu z dniami roboczymi.
+- **Skrót do SteamCharts:** Ctrl+klik na plakietce otwiera stronę gry w SteamCharts.
+- **Pamięć podręczna:** wyniki są cache'owane, żeby nie odpytywać API przy każdym wejściu na stronę gry.
 
-## ✨ Features
+### Ustawienia
 
-### Display Features
-- **Real-Time Data**: View live player counts for your Steam Library games
-- **Steam Store Integration**: Displays live player counts directly on Steam Store pages
-- **User-Friendly Interface**: Clean, minimal, and non-intrusive design
-- **Animated Counter**: Smooth number transitions when player counts update
-- **Custom Icons**: Choose from multiple icon styles (dot, signal, wifi, globe, users, gamepad, power)
-- **Position Options**: Place the badge in different locations (top-right, top-left)
-- **Color-Coded Status**: Different colors based on player count ranges (platinum, gold, silver, bronze)
+- Rozmiar plakietki, zaokrąglone lub ostre rogi, ikona (kropka, sygnał, wifi, globus, ludzie, pad, zasilanie) i pozycja (prawy lub lewy górny róg).
+- Kolory plakietki, tekstu i ikony wybierane suwakiem ze stałej palety. Bez własnych kolorów plakietka zmienia barwę zależnie od liczby graczy (platyna, złoto, srebro, brąz).
+- Animacja licznika przy zmianie wartości.
+- Ukrywanie słowa „online” przy liczbie.
+- W sklepie: rozmiar tekstu, położenie i wyrównanie w pionie.
 
-### Advanced Statistics
-- **Detailed Analysis**: View comprehensive player statistics including:
-  - Current player count
-  - 24-hour peak
-  - 7-day and 30-day averages
-  - Historical trends
-  - All-time peak with date
-- **Trend Analysis**: Advanced metrics including:
-  - Volatility scoring
-  - Stability analysis
-  - Growth predictions
-  - Hourly trends
-  - Weekend vs. weekday patterns
+## Co zmieniliśmy względem oryginału (1.7)
 
-### Customization Options
-- **Badge Customization**:
-  - Adjustable size
-  - Rounded or sharp corners
-  - Custom colors for badge and text
-  - Show/hide "Online" text
-  - Multiple icon options
-- **Store Display Settings**:
-  - Adjustable text size
-  - Customizable position
-  - Vertical alignment options
-  - Show/hide "Online" text
-  - Icon selection
+- **Interfejs po polsku:** ustawienia, okno statystyk, zakładki analizy, wskazówki na wykresach i komunikaty. Przy liczbie graczy jest teraz „online” małą literą, a w trakcie pobierania danych plakietka pokazuje „Ładowanie...”.
+- **Polski format liczb i dat:** spacja jako separator tysięcy (np. „12 345”) i daty w formacie pl-PL. Poprawiliśmy też odczyt sformatowanych liczb, żeby spacje nie psuły obliczeń.
+- **Rogi plakietki:** przy włączonym zaokrągleniu promień wynosi stałe 5 px. W oryginale rósł razem z rozmiarem plakietki, przez co duże plakietki wyglądały jak pigułki.
+- **Nowy kolor:** „Stalowy granat” (#2b4156) jako druga pozycja palety kolorów.
+- **Wersja 1.7.1:** wyższy numer niż w oryginale, żeby Decky odróżniał obie wersje.
 
-### Interactive Features
-- **Click Actions**: 
-  - Quick access to detailed stats modal
-  - Direct link to SteamCharts (Ctrl+Click)
-  - Interactive charts and graphs
-- **Cached Data**: Efficient data storage to reduce API calls
+Pełną listę zmian w kodzie pokazuje historia commitów.
 
----
+## Instalacja
 
-## 🎥 Video Demo
+Wtyczka nazywa się tak samo jak oryginał (`PlayCount`), więc instalacja zastępuje wersję ze sklepu Decky.
 
-[![Watch the video](https://img.youtube.com/vi/-kPegdF-kqY/hqdefault.jpg)](https://www.youtube.com/watch?v=-kPegdF-kqY)
+**DeckyHub:** dodaj repozytorium `Mamateusz/PlayerCount` i zainstaluj wtyczkę. DeckyHub pobiera ZIP z najnowszego wydania.
 
-## 📸 Screenshots  
+**Ręcznie:** w Decky otwórz Ustawienia → Developer → *Install Plugin from URL* i wklej link do pliku `PlayCount-v*-pl.zip` z zakładki [Releases](../../releases).
 
-### Game Library View
+## Budowanie ze źródeł
 
-| | |
-|:---:|:---:|
-| <img src="/assets/PlayCount2.jpg" alt="Game Library View" width="400"/> | <img src="/assets/PlayCount1.jpg" alt="Game Library View" width="400"/> |
+Wymagany Node.js (testowane na 22) i pnpm.
 
-### Store Page Integration
+```bash
+pnpm install
+pnpm build
+```
 
-| | |
-|:---:|:---:|
-| <img src="/assets/PlayCount.jpg" alt="Store Page Integration" width="400"/> | 
+Wynik trafia do `dist/index.js`. ZIP do instalacji ma układ:
 
-### Advanced PlayCount Stats
+```
+PlayCount/
+├── dist/index.js
+├── LICENSE
+├── README.md
+├── package.json
+└── plugin.json
+```
 
-| | |
-|:---:|:---:|
-| <img src="/assets/PlayCountStats1.jpg" alt="PlayCountStats 1" width="400"/> | <img src="/assets/PlayCountStats2.jpg" alt="PlayCountStats 2" width="400"/> |
-| <img src="/assets/PlayCountStats3.jpg" alt="PlayCountStats 3" width="400"/> | <img src="/assets/PlayCountStats4.jpg" alt="PlayCountStats 4" width="400"/> | 
+## Licencja i autorzy
 
-### Settings
-
-| | |
-|:---:|:---:|
-| <img src="/assets/settings1.png" alt="Settings 1" width="400"/> | <img src="/assets/settings2.png" alt="Settings 2" width="400"/> |
-| <img src="/assets/settings3.png" alt="Settings 3" width="400"/> | <img src="/assets/settings4.png" alt="Settings 4" width="400"/> |
-
----
-
-## 🚀 Installation  
-
-### Method 1: Decky Store (Recommended)  
-
-1. Install [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader).  
-2. Open the Decky Store (🛒) from the Quick Access Menu on your Steam Deck.  
-3. Search for "PlayCount."  
-4. Click **Install** and restart Decky Loader.  
-
-### Method 2: Manual Installation  
-
-1. Install [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader).  
-2. Download the latest release from the [PlayCount GitHub Releases](https://github.com/itsOwen/playcount-decky/releases).  
-3. Extract the downloaded file.  
-4. Move the extracted folder to `/homebrew/plugins/`.  
-5. Restart Decky Loader.  
-
----
-
-## 🛠️ Development  
-
-### Prerequisites  
-
-- Node.js 16 or higher  
-- pnpm (a fast, disk space-efficient package manager)  
-- Steam Deck or Desktop environment with Decky Loader installed  
-
-### Building from Source  
-
-1. Clone the repository:  
-   ```bash
-   git clone https://github.com/itsOwen/playcount-decky.git
-   cd playcount-decky
-   ```  
-2. Install dependencies:  
-   ```bash
-   pnpm install
-   ```  
-3. Build the plugin:  
-   ```bash
-   pnpm run build
-   ```  
-
-After building, you can manually move the plugin files to `/homebrew/plugins/` on your Steam Deck.  
-
----
-
-## 🤝 Contributing  
-
-We welcome contributions from the community!  
-
-### How to Contribute  
-
-1. **Fork** the repository.  
-2. Create a new feature branch:  
-   ```bash
-   git checkout -b feature/YourFeature
-   ```  
-3. Commit your changes:  
-   ```bash
-   git commit -m "Add YourFeature"
-   ```  
-4. Push your branch:  
-   ```bash
-   git push origin feature/YourFeature
-   ```  
-5. Open a Pull Request on GitHub.  
-
-For major changes, please open an issue to discuss your ideas first.  
-
----
-
-## 🐛 Known Issues  
-
-- **No current issues reported.**  
-- If you encounter any bugs, please [open an issue](https://github.com/itsOwen/playcount-decky/issues).  
-
----
-
-## 📝 License  
-
-This project is licensed under the **BSD-3-Clause License**. See the [LICENSE](LICENSE) file for more details.  
-
----
-
-## 🌟 Credits  
-
-Special thanks to the following contributors and resources:  
-
-- [OMGDuke](https://github.com/OMGDuke)  
-- [JtdeGraaf](https://github.com/JtdeGraaf)  
-- [eXhumer](https://github.com/eXhumer)  
-- [FrogTheFrog](https://github.com/FrogTheFrog)
-- [TrainDoctor](https://github.com/TrainDoctor)
-- [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader)
-
----
-
-## 📱 Connect with Me  
-
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/itsOwen)  
-
----
-
-## 💖 Support the Project  
-
-If you find PlayCount helpful, consider supporting the project:  
-
-- ⭐ Star the repository  
-- 🐛 Report bugs  
-- 💡 Suggest new features  
-- 🤝 Contribute to the code  
-
-Let's build something awesome together!
+BSD-3-Clause, zob. [LICENSE](LICENSE). Wtyczkę stworzył [itsOwen](https://github.com/itsOwen) na bazie szablonu Steam Deck Homebrew. Podziękowania z oryginału: [OMGDuke](https://github.com/OMGDuke), [JtdeGraaf](https://github.com/JtdeGraaf), [eXhumer](https://github.com/eXhumer), [FrogTheFrog](https://github.com/FrogTheFrog), [TrainDoctor](https://github.com/TrainDoctor). Dane o liczbie graczy pochodzą ze Steam Web API i SteamCharts.
