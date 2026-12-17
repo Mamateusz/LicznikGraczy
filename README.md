@@ -1,6 +1,6 @@
-# PlayCount PL
+# LicznikGraczy
 
-Polska wersja wtyczki PlayCount do [Decky Loadera](https://github.com/SteamDeckHomebrew/decky-loader) na Steam Decku. Ten fork tłumaczy interfejs na polski i wprowadza kilka drobnych zmian wyglądu.
+LicznikGraczy to polska wersja wtyczki PlayCount do [Decky Loadera](https://github.com/SteamDeckHomebrew/decky-loader) na Steam Decku. Ten fork tłumaczy interfejs na polski i wprowadza kilka drobnych zmian wyglądu.
 
 ## Jak wygląda plakietka
 
@@ -10,7 +10,7 @@ Polska wersja wtyczki PlayCount do [Decky Loadera](https://github.com/SteamDeckH
 
 ## Co robi wtyczka
 
-PlayCount pokazuje, ilu graczy gra teraz w daną grę na Steamie.
+LicznikGraczy pokazuje, ilu graczy gra teraz w daną grę na Steamie.
 
 - **Biblioteka:** na stronie gry w bibliotece pojawia się plakietka z aktualną liczbą graczy online.
 - **Sklep Steam:** ta sama liczba wyświetla się na stronach gier w sklepie.
@@ -34,18 +34,18 @@ PlayCount pokazuje, ilu graczy gra teraz w daną grę na Steamie.
 - **Rogi plakietki:** przy włączonym zaokrągleniu promień wynosi stałe 3 px (tyle co największy narożnik w interfejsie Steama, `--gpCorner-Large`). W oryginale rósł razem z rozmiarem plakietki, przez co duże plakietki wyglądały jak pigułki.
 - **Bez linków zewnętrznych w panelu:** usunięta sekcja kontaktowa (Discord, GitHub).
 - **Paleta kolorów Steama:** plakietka: „Stalowy granat” (#2b4156) plus 4 ciemne kolory z interfejsu Steam Big Picture/SteamOS (zmienne `--gp*` z arkusza stylów Steama). Tekst i ikona mają dodatkowo jasnoszary i zielony Steama. Dawne kolory Material Design usunięte.
-- **Większa czcionka w oknie statystyk:** wszystkie teksty o 2 px większe.
-- **Własna numeracja wersji** (od 1.0.0), niezależna od oryginału.
+- **Większe okno statystyk:** wszystkie teksty o 2 px większe, okno szersze i wyższe, a opisy wskaźników wyświetlają się pod ikoną, więc nie wychodzą poza okno.
+- **Własna nazwa i numeracja:** wtyczka nazywa się LicznikGraczy, wersje liczymy od 1.0.0.
 
 Pełną listę zmian w kodzie pokazuje historia commitów.
 
 ## Instalacja
 
-Wtyczka nazywa się tak samo jak oryginał (`PlayCount`), więc instalacja zastępuje wersję ze sklepu Decky.
+LicznikGraczy to osobna wtyczka, nie aktualizacja PlayCount. Jeśli masz zainstalowany PlayCount (oryginał albo wcześniejszą wersję polską), najpierw go odinstaluj, bo inaczej plakietka pokaże się dwa razy. Ustawienia zostaną zachowane.
 
-**DeckyHub:** dodaj repozytorium `Mamateusz/PlayerCount` i zainstaluj wtyczkę. DeckyHub pobiera ZIP z najnowszego wydania.
+**DeckyHub:** dodaj repozytorium `Mamateusz/LicznikGraczy` i zainstaluj wtyczkę. DeckyHub pobiera ZIP z najnowszego wydania.
 
-**Ręcznie:** w Decky otwórz Ustawienia → Developer → *Install Plugin from URL* i wklej link do pliku `PlayCount-v*-pl.zip` z zakładki [Releases](../../releases).
+**Ręcznie:** w Decky otwórz Ustawienia → Developer → *Install Plugin from URL* i wklej link do pliku `LicznikGraczy-v*.zip` z zakładki [Releases](../../releases).
 
 ## Budowanie ze źródeł
 
@@ -59,7 +59,7 @@ pnpm build
 Wynik trafia do `dist/index.js`. ZIP do instalacji ma układ:
 
 ```
-PlayCount/
+LicznikGraczy/
 ├── dist/index.js
 ├── LICENSE
 ├── README.md

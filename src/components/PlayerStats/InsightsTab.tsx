@@ -45,18 +45,20 @@ const tooltipInfo = {
 const Tooltip = ({ info }: { info: typeof tooltipInfo[keyof typeof tooltipInfo] }) => {
   return window.SP_REACT.createElement('div', {
     style: {
+      // Pod ikoną zamiast z prawej: z prawej dymek wychodził poza okno i był obcinany
       position: 'absolute',
-      left: '100%',
-      top: '50%',
-      transform: 'translateY(-50%)',
-      marginLeft: '10px',
+      left: '0',
+      top: '100%',
+      marginTop: '6px',
       padding: '8px 12px',
       background: '#1a1f2d',
       borderRadius: '4px',
       boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
       color: '#ffffff',
       fontSize: '13px',
-      width: '220px',
+      width: '300px',
+      maxWidth: '70vw',
+      whiteSpace: 'normal',
       zIndex: 1000,
       pointerEvents: 'none',
       border: '1px solid rgba(255,255,255,0.1)'

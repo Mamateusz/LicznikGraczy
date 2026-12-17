@@ -180,16 +180,17 @@ export const PlayerStatsModal = ({ appId, closeModal }: PlayerStatsModalProps) =
 
     return window.SP_REACT.createElement(
         ModalRoot,
-        { onCancel: closeModal },
+        // bAllowFullSize: Steam pozwala oknu zająć prawie cały ekran zamiast wąskiego dialogu
+        { onCancel: closeModal, bAllowFullSize: true },
         [
-            window.SP_REACT.createElement(DialogHeader, null, 'Statystyki PlayCount'),
+            window.SP_REACT.createElement(DialogHeader, null, 'Statystyki LicznikGraczy'),
             window.SP_REACT.createElement(
                 DialogBody,
                 {
                     style: {
                         padding: '2px',
                         minHeight: '250px',
-                        maxHeight: '70vh',
+                        maxHeight: '80vh',
                         overflowY: 'auto'
                     }
                 },

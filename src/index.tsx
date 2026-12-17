@@ -1,5 +1,5 @@
 /**
- * PlayCount - Decky plugin for Steam Deck
+ * LicznikGraczy - Decky plugin for Steam Deck
  * Shows current player counts for Steam games
  */
 
@@ -26,7 +26,7 @@ export default definePlugin(() => {
   Cache.init();
 
   // Add global player count component
-  routerHook.addGlobalComponent('PlayerCount', () =>
+  routerHook.addGlobalComponent('LicznikGraczy', () =>
     window.SP_REACT.createElement(PlayerCount)
   );
 
@@ -39,7 +39,7 @@ export default definePlugin(() => {
     title: window.SP_REACT.createElement(
       'div',
       { className: staticClasses.Title },
-      'PlayCount'
+      'LicznikGraczy'
     ),
 
     // Plugin content (settings panel)
@@ -68,7 +68,7 @@ export default definePlugin(() => {
 
     // Cleanup on unmount
     onDismount() {
-      routerHook.removeGlobalComponent('PlayerCount');
+      routerHook.removeGlobalComponent('LicznikGraczy');
 
       // Clean up patches
       if (storePatch) storePatch();

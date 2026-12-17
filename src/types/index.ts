@@ -1,5 +1,5 @@
 /**
- * Shared type definitions for playcount-decky
+ * Shared type definitions for LicznikGraczy
  */
 
 // Steam API response types

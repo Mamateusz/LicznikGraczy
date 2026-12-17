@@ -1,11 +1,11 @@
 {
-  "name": "PlayCount",
+  "name": "LicznikGraczy",
   "author": "Mamateusz",
   "api_version": 1,
   "flags": [],
   "publish": {
     "tags": ["Steam Charts", "Player Count", "SteamDB", "Currently Playing"],
     "description": "Wtyczka na Steam Decka, która pokazuje aktualną liczbę graczy w Twoich grach ze Steama.",
-    "image": "https://raw.githubusercontent.com/Mamateusz/PlayerCount/main/assets/plakietka-podglad.png"
+    "image": "https://raw.githubusercontent.com/Mamateusz/LicznikGraczy/main/assets/plakietka-podglad.png"
   }
 }

@@ -78,7 +78,7 @@ export class Cache {
       try {
         callback();
       } catch (error) {
-        console.error('[PlayCount] Cache subscriber error:', error);
+        console.error('[LicznikGraczy] Cache subscriber error:', error);
       }
     }
   }
@@ -196,7 +196,7 @@ export class Cache {
     try {
       localStorage.setItem(CACHE_KEYS.CACHE_STORAGE, JSON.stringify(this.cache));
     } catch (error) {
-      console.error('[PlayCount] Failed to save cache:', error);
+      console.error('[LicznikGraczy] Failed to save cache:', error);
     }
   }
 
@@ -211,7 +211,7 @@ export class Cache {
         this.cleanExpiredItems(); // Clean on load
       }
     } catch (error) {
-      console.error('[PlayCount] Failed to load cache:', error);
+      console.error('[LicznikGraczy] Failed to load cache:', error);
       this.cache = {};
     }
   }

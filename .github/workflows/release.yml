@@ -1,8 +1,8 @@
-name: Release PlayCount PL
+name: Release LicznikGraczy
 
 # Publikuje GitHub Release z gotowej paczki w .github/release/.
 # Uruchamia się po wypchnięciu zmian w .github/release/ na gałąź claude/project-thread-tfod3g
-# albo ręcznie: Actions > "Release PlayCount PL" > Run workflow.
+# albo ręcznie: Actions > "Release LicznikGraczy" > Run workflow.
 on:
   workflow_dispatch:
   push:
@@ -16,10 +16,12 @@ permissions:
   contents: write
 
 env:
-  TAG: v1.0.1-pl
-  TITLE: PlayCount 1.0.1 (PL)
-  ZIP: .github/release/PlayCount-v1.0.1-pl.zip
-  NOTES: .github/release/release-notes-v1.0.1-pl.md
+  TAG: v1.0.0
+  TITLE: LicznikGraczy 1.0.0
+  ZIP: .github/release/LicznikGraczy-v1.0.0.zip
+  NOTES: .github/release/release-notes-v1.0.0.md
+  # Stare release'y do usunięcia razem z tagami (rozdzielone spacją)
+  DELETE_RELEASES: v1.0.0-pl v1.0.1-pl
 
 jobs:
   release:
@@ -27,15 +29,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Update notes of older releases
+      - name: Delete old releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Plik .github/release/fix-notes-<tag>.md podmienia opis istniejącego release'u <tag>.
-          for f in .github/release/fix-notes-*.md; do
-            [ -e "$f" ] || continue
-            t="$(basename "$f" .md)"; t="${t#fix-notes-}"
-            gh release edit "$t" --repo "$GITHUB_REPOSITORY" --notes-file "$f"
+          for t in $DELETE_RELEASES; do
+            if gh release view "$t" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release delete "$t" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
+            fi
           done
 
       - name: Publish release

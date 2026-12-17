@@ -131,7 +131,7 @@ export function patchLibrary(): () => void {
               }
             }
           } catch (error) {
-            console.error('[PlayCount] Error in library patch:', error);
+            console.error('[LicznikGraczy] Error in library patch:', error);
           }
           return ret;
         }

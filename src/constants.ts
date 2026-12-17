@@ -1,5 +1,5 @@
 /**
- * Centralized constants for playcount-decky
+ * Centralized constants for LicznikGraczy
  * All magic values, URLs, colors, and configuration should be defined here
  */
 

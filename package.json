@@ -1,7 +1,7 @@
 {
-  "name": "playcount-decky",
-  "version": "1.0.1",
-  "description": "A Steam Deck plugin that shows current player counts for your steam games.",
+  "name": "licznik-graczy",
+  "version": "1.0.0",
+  "description": "Wtyczka Decky Loadera, która pokazuje aktualną liczbę graczy w grach ze Steama.",
   "type": "module",
   "scripts": {
     "build": "rollup -c",
