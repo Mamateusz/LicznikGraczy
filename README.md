@@ -2,8 +2,6 @@
 
 Polska wersja wtyczki PlayCount do [Decky Loadera](https://github.com/SteamDeckHomebrew/decky-loader) na Steam Decku. Ten fork tłumaczy interfejs na polski i wprowadza kilka drobnych zmian wyglądu.
 
-<img src="assets/playcount-logo.png" alt="PlayCount" width="400"/>
-
 ## Jak wygląda plakietka
 
 ![Plakietka z liczbą graczy: rozmiar domyślny w kolorze „Przygaszony niebieski” i rozmiar 1,5 w kolorze „Stalowy granat”](assets/plakietka-podglad.png)
