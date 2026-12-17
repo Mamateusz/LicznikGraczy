@@ -16,12 +16,12 @@ permissions:
   contents: write
 
 env:
-  TAG: v1.0.0
-  TITLE: LicznikGraczy 1.0.0
-  ZIP: .github/release/LicznikGraczy-v1.0.0.zip
-  NOTES: .github/release/release-notes-v1.0.0.md
+  TAG: v1.0.1
+  TITLE: LicznikGraczy 1.0.1
+  ZIP: .github/release/LicznikGraczy-v1.0.1.zip
+  NOTES: .github/release/release-notes-v1.0.1.md
   # Stare release'y do usunięcia razem z tagami (rozdzielone spacją)
-  DELETE_RELEASES: v1.0.0-pl v1.0.1-pl
+  DELETE_RELEASES: ""
 
 jobs:
   release:

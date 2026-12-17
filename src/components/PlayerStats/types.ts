@@ -36,6 +36,5 @@ export interface CustomTooltipProps {
 export enum ModalPage {
   STATS = 'stats',
   CHARTS = 'charts',
-  ANALYSIS = 'analysis',
-  INSIGHTS = 'insights'
+  ANALYSIS = 'analysis'
 }

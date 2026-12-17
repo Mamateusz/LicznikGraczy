@@ -1,6 +1,6 @@
 {
   "name": "licznik-graczy",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Wtyczka Decky Loadera, która pokazuje aktualną liczbę graczy w grach ze Steama.",
   "type": "module",
   "scripts": {

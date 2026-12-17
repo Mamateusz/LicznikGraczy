@@ -118,7 +118,3 @@ export interface AnalysisTabProps {
   chartData: ChartDataPoint[];
 }
 
-export interface InsightsTabProps {
-  stats: PlayerStats;
-  extendedStats: ExtendedStats;
-}

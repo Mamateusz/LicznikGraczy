@@ -12,7 +12,6 @@ import { PlayerStats, ChartData, ModalPage } from './types';
 import { StatsTab } from './StatsTab';
 import { TrendsTab } from './TrendsTab';
 import { AnalysisTab } from './AnalysisTab';
-import { InsightsTab } from './InsightsTab';
 import {
     calculateGrowth,
     calculateEnhancedVolatility,
@@ -214,11 +213,6 @@ export const PlayerStatsModal = ({ appId, closeModal }: PlayerStatsModalProps) =
                                 id: ModalPage.ANALYSIS, 
                                 title: "Analiza", 
                                 content: window.SP_REACT.createElement(AnalysisTab, { stats, isLoading }) 
-                            },
-                            { 
-                                id: ModalPage.INSIGHTS, 
-                                title: "Wskaźniki", 
-                                content: window.SP_REACT.createElement(InsightsTab, { stats, isLoading }) 
                             }
                         ]
                     }

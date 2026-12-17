@@ -15,7 +15,7 @@ LicznikGraczy pokazuje, ilu graczy gra teraz w daną grę na Steamie.
 - **Biblioteka:** na stronie gry w bibliotece pojawia się plakietka z aktualną liczbą graczy online.
 - **Sklep Steam:** ta sama liczba wyświetla się na stronach gier w sklepie.
 - **Statystyki:** po kliknięciu plakietki otwiera się okno z danymi z SteamCharts: aktualna liczba graczy, szczyt z 24 godzin, średnie z 7 i 30 dni, rekord wszech czasów z datą oraz wykresy historii.
-- **Analiza trendów:** zmienność i stabilność liczby graczy, prognoza wzrostu, rozkład godzinowy oraz porównanie weekendu z dniami roboczymi.
+- **Analiza:** średnia liczba graczy w weekend, w nocy i w dzień z udziałem procentowym, wzrost lub spadek miesiąc do miesiąca i pora największej aktywności.
 - **Skrót do SteamCharts:** Ctrl+klik na plakietce otwiera stronę gry w SteamCharts.
 - **Pamięć podręczna:** wyniki są cache'owane, żeby nie odpytywać API przy każdym wejściu na stronę gry.
 
@@ -34,7 +34,7 @@ LicznikGraczy pokazuje, ilu graczy gra teraz w daną grę na Steamie.
 - **Rogi plakietki:** przy włączonym zaokrągleniu promień wynosi stałe 3 px (tyle co największy narożnik w interfejsie Steama, `--gpCorner-Large`). W oryginale rósł razem z rozmiarem plakietki, przez co duże plakietki wyglądały jak pigułki.
 - **Bez linków zewnętrznych w panelu:** usunięta sekcja kontaktowa (Discord, GitHub).
 - **Paleta kolorów Steama:** plakietka: „Stalowy granat” (#2b4156) plus 4 ciemne kolory z interfejsu Steam Big Picture/SteamOS (zmienne `--gp*` z arkusza stylów Steama). Tekst i ikona mają dodatkowo jasnoszary i zielony Steama. Dawne kolory Material Design usunięte.
-- **Większe okno statystyk:** wszystkie teksty o 2 px większe, okno szersze i wyższe, a opisy wskaźników wyświetlają się pod ikoną, więc nie wychodzą poza okno.
+- **Okno statystyk:** teksty o 2 px większe, zwarta zakładka „Analiza” bez wykresu kołowego, żeby wszystko mieściło się w oknie. Zakładka „Wskaźniki” usunięta.
 - **Własna nazwa i numeracja:** wtyczka nazywa się LicznikGraczy, wersje liczymy od 1.0.0.
 
 Pełną listę zmian w kodzie pokazuje historia commitów.
