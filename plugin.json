@@ -6,6 +6,6 @@
   "publish": {
     "tags": ["Steam Charts", "Player Count", "SteamDB", "Currently Playing"],
     "description": "Wtyczka na Steam Decka, która pokazuje aktualną liczbę graczy w Twoich grach ze Steama.",
-    "image": "https://raw.githubusercontent.com/Mamateusz/PlayerCount/main/assets/PlayCount-main.png"
+    "image": "https://raw.githubusercontent.com/Mamateusz/PlayerCount/main/assets/plakietka-podglad.png"
   }
 }
